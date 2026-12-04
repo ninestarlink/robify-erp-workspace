@@ -331,7 +331,7 @@ export default function App() {
 
         <footer className="app-footer">
           <span>
-            <Avatar name="ROBIFY" size={18} /> ROBIFY 前端技术考核 · 演示数据均为虚构
+            <Avatar name="ROBIFY" size={18} /> ROBIFY ERP · 演示数据均为虚构
           </span>
           <span>React + TypeScript + Vite · LocalStorage 持久化</span>
         </footer>
@@ -404,7 +404,7 @@ export default function App() {
         onClose={() => setResetModalOpen(false)}
       >
         <p className="modal-copy">
-          该操作会清空浏览器本地存储并重新载入考题初始数据，适合在正式录屏前恢复初始状态。此操作不可撤销。
+          该操作会清空浏览器本地存储并重新载入演示初始数据，适合在正式录屏前恢复初始状态。此操作不可撤销。
         </p>
         <div className="form-actions">
           <button type="button" className="btn btn--ghost" onClick={() => setResetModalOpen(false)}>

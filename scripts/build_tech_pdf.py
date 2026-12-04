@@ -1,4 +1,4 @@
-"""生成 ROBIFY 前端技术考核《技术方案说明》PDF。"""
+"""生成 ROBIFY《技术方案说明》PDF。"""
 
 import os
 import tempfile
@@ -52,15 +52,15 @@ def build() -> None:
         rightMargin=MARGIN_X,
         topMargin=42,
         bottomMargin=46,
-        title="ROBIFY 前端技术考核 · 技术方案说明",
-        author="前端工程师候选人",
+        title="ROBIFY · 技术方案说明",
+        author="ROBIFY",
         subject="AGV 导航项目 ERP 工作台",
     )
     story = []
 
     # ---------------- 封面 ----------------
     story.append(Spacer(1, 12))
-    story.append(Paragraph("ROBIFY / FRONTEND ENGINEERING ASSESSMENT", S["eyebrow"]))
+    story.append(Paragraph("ROBIFY / PROJECT WORKSPACE", S["eyebrow"]))
     story.append(Paragraph("AGV 导航项目<br/>ERP 工作台", S["cover_title"]))
     story.append(Paragraph("技术方案说明 · 项目 / 任务流 / 检查点 / 在线工单（附加题 A/B）", S["cover_sub"]))
     story.append(Divider(width=86, color=ACCENT, thickness=2))
@@ -69,9 +69,9 @@ def build() -> None:
     meta = Table(
         [
             [cell("技术栈", bold=True), cell("React 18 · TypeScript 5 · Vite 6 · LocalStorage")],
-            [cell("考核类型", bold=True), cell("4 小时远程限时 · 独立完成 · 允许 AI 辅助")],
+            [cell("项目类型", bold=True), cell("单页 ERP 工作台原型 · React + TypeScript")],
             [cell("代码仓库", bold=True), cell(f'<link href="{REPO}" color="#3a4dd1">{REPO}</link>')],
-            [cell("提交日期", bold=True), cell("2026-12-04")],
+            [cell("更新日期", bold=True), cell("2026-12-04")],
         ],
         colWidths=[74, CONTENT_W - 74],
     )
@@ -174,7 +174,7 @@ def build() -> None:
         [
             cell("持久化", bold=True),
             cell("LocalStorage"),
-            cell("考核允许 Mock 方案；同步写入便于演示「刷新恢复」。写入失败可捕获异常并给出恢复路径。"),
+            cell("演示范围允许 Mock 方案；同步写入便于演示「刷新恢复」。写入失败可捕获异常并给出恢复路径。"),
         ],
         [
             cell("样式", bold=True),
@@ -397,7 +397,7 @@ A 取消完成 → visit(B) 发现 A 未完成 → B 锁定
     story.append(
         Paragraph(
             "<b>边界说明：</b>文件上传为模拟实现，仅持久化文件名、大小、类型与上传时间，不保存文件内容；"
-            "刷新后可以恢复「已上传 + 文件名」，但不能重新打开原文件。这是考题允许的 Mock 范围。",
+            "刷新后可以恢复「已上传 + 文件名」，但不能重新打开原文件。这是演示范围允许的 Mock 方式。",
             S["body"],
         )
     )
@@ -479,7 +479,7 @@ A 取消完成 → visit(B) 发现 A 未完成 → B 锁定
     story.append(Paragraph("未完成与主动取舍", S["h2"]))
     rows = [
         [head_cell("功能"), head_cell("状态"), head_cell("原因 / 说明")],
-        [cell("真实文件上传 / NAS"), cell("未实现"), cell("考题允许 Mock；仅保存元数据，避免引入后端与存储服务。")],
+        [cell("真实文件上传 / NAS"), cell("未实现"), cell("演示范围允许 Mock；仅保存元数据，避免引入后端与存储服务。")],
         [cell("Notion 式富文本编辑器"), cell("未实现"), cell("使用「文本块 + 任务引用块」验证对象关联；完整编辑器不是核心验收点。")],
         [cell("任务流拖拽排序 / 编辑依赖"), cell("未实现"), cell("依赖由数据结构维护，界面只读；优先保证解锁与回退闭环。")],
         [cell("多人实时协作 / 冲突合并"), cell("未实现"), cell("单机演示；PDF 中给出 revision + 乐观锁 + BroadcastChannel 的生产化方案。")],
@@ -490,7 +490,7 @@ A 取消完成 → visit(B) 发现 A 未完成 → B 锁定
     story.append(
         Paragraph(
             "<b>已知限制：</b>数据仅存在当前浏览器；清理站点数据会丢失；不支持多标签页并发写入合并；"
-            "文件记录刷新后可恢复但不能重新打开原文件。以上限制不影响本考题要求的功能闭环。",
+            "文件记录刷新后可恢复但不能重新打开原文件。以上限制不影响本项目要求的功能闭环。",
             S["body"],
         )
     )
@@ -535,7 +535,7 @@ npm run build      # TypeScript 类型检查 + 生产构建""",
         ],
         [
             cell("功能展示录屏", bold=True),
-            cell("按考题要求真实运行录制 3–6 分钟，覆盖项目展开、解锁、检查点、上传、刷新恢复与工单同步。"),
+            cell("按演示要求真实运行录制 3–6 分钟，覆盖项目展开、解锁、检查点、上传、刷新恢复与工单同步。"),
             cell("已完成", bold=True, color=MINT),
         ],
         [

@@ -284,7 +284,7 @@ def on_page(canvas, doc):
         canvas.line(MARGIN_X, 36, PAGE_W - MARGIN_X, 36)
         canvas.setFillColor(MUTED_2)
         canvas.setFont(FONT, 7)
-        canvas.drawString(MARGIN_X, 24, "ROBIFY · 前端技术考核 · 技术方案说明")
+        canvas.drawString(MARGIN_X, 24, "ROBIFY · 技术方案说明")
         canvas.drawRightString(PAGE_W - MARGIN_X, 24, f"{doc.page:02d}")
     canvas.restoreState()
 

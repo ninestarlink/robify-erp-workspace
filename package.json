@@ -1,9 +1,9 @@
 {
-  "name": "robify-erp-assessment",
+  "name": "robify-erp-workspace",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "ROBIFY 前端技术考核 · AGV 导航项目 ERP 工作台",
+  "description": "ROBIFY ERP · AGV 导航项目工作台",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
