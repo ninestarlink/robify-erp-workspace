@@ -62,7 +62,7 @@ def build() -> None:
     story.append(Spacer(1, 12))
     story.append(Paragraph("ROBIFY / FRONTEND ENGINEERING ASSESSMENT", S["eyebrow"]))
     story.append(Paragraph("AGV 导航项目<br/>ERP 工作台", S["cover_title"]))
-    story.append(Paragraph("技术方案说明 · 项目 / 任务流 / 检查点 / 在线工单", S["cover_sub"]))
+    story.append(Paragraph("技术方案说明 · 项目 / 任务流 / 检查点 / 在线工单（附加题 A/B）", S["cover_sub"]))
     story.append(Divider(width=86, color=ACCENT, thickness=2))
     story.append(Spacer(1, 10))
 
@@ -137,8 +137,8 @@ def build() -> None:
             cell("已完成", bold=True, color=MINT),
         ],
         [
-            cell("在线工单（附加题 B）"),
-            cell("JSON 块正文、taskRef 引用真实任务、勾选双向同步；工单内可新建任务/项目并同步到项目列表。"),
+            cell("在线工单（附加题 A + B）"),
+            cell("A：JSON 块正文、taskRef 引用真实任务、保存/重载与同步/冲突策略；B：插入任务卡片、勾选双向同步、工单内新建任务/项目。"),
             cell("已完成", bold=True, color=MINT),
         ],
     ]
@@ -403,15 +403,15 @@ A 取消完成 → visit(B) 发现 A 未完成 → B 锁定
     )
 
     # ---------------- 07 附加题 ----------------
-    story.append(h1("07", "附加题：在线工单与任务同步"))
+    story.append(h1("07", "附加题 A/B：在线工单方案与交互"))
     story.append(
         Paragraph(
-            "工单不做成第二套任务系统：正文以 JSON 块存储，任务卡片只保存真实 taskId。"
-            "工单抽屉与项目页订阅同一个 Store，渲染时都从同一份 tasks / checkpoints 读取，因此天然不存在「两套状态」。",
+            "工单不做成第二套任务系统（附加题 A 的核心判断）：正文以 JSON 块存储，任务卡片只保存真实 taskId。"
+            "工单抽屉（附加题 B）与项目页订阅同一个 Store，渲染时都从同一份 tasks / checkpoints 读取，因此天然不存在「两套状态」。",
             S["body"],
         )
     )
-    story.append(image(SHOT_TICKET, 360))
+    story.append(image(SHOT_TICKET, 340))
     story.append(caption("图 5　在线工单：段落 + ERP 任务引用卡片；卡片内检查点与项目页共用同一状态。"))
     story.append(
         KeepTogether(
