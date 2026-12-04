@@ -17,7 +17,6 @@ from reportlab.platypus import (
 
 from pdf_theme import (
     ACCENT,
-    AMBER,
     CONTENT_W,
     Divider,
     ERDiagram,
@@ -551,7 +550,7 @@ npm run build      # TypeScript 类型检查 + 生产构建""",
         [
             cell("功能展示录屏", bold=True),
             cell("按上方路径真实运行录制 3–6 分钟，覆盖项目展开、解锁、检查点、上传、刷新恢复与工单同步。"),
-            cell("待录制", bold=True, color=AMBER),
+            cell("已完成", bold=True, color=MINT),
         ],
         [
             cell("项目源代码", bold=True),
