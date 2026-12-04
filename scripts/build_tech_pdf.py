@@ -497,7 +497,7 @@ A 取消完成 → visit(B) 发现 A 未完成 → B 锁定
 
     # ---------------- 09 运行 ----------------
     story.append(PageBreak())
-    story.append(h1("09", "运行方式与演示路径"))
+    story.append(h1("09", "运行方式"))
     story.append(
         Preformatted(
             """npm install
@@ -513,20 +513,6 @@ npm run build      # TypeScript 类型检查 + 生产构建""",
             S["body"],
         )
     )
-    story.append(Paragraph("录屏建议路径（与考题步骤一致）", S["h2"]))
-    numbered = [
-        "打开 RD-DEMO-001，直接看到项目概览、任务流 A→B→C 与独立任务 D。",
-        "展开任务 A，观察 2/3、B/C 待解锁、D 可操作。",
-        "勾选 A 的最后一个检查点：A 3/3、B 解锁、项目汇总变为 1/4 与 4/11。",
-        "操作 B 的三个检查点：B 3/3、C 解锁；独立任务 D 不受影响。",
-        "对检查点上传本地文件，展示文件名与「已上传」；刷新页面验证记录仍在。",
-        "新增一个检查点，验证进度重算与刷新后的保存状态。",
-        "打开项目工单，插入任务卡片并勾选检查点，关闭后验证项目页同步。",
-        "工单内新建任务 / 新建项目，验证项目列表与任务列表同步。",
-    ]
-    for i, item in enumerate(numbered, 1):
-        story.append(Paragraph(f"<b>{i:02d}</b>&nbsp;&nbsp;{item}", S["body_tight"]))
-
     story.append(Paragraph("验证记录", S["h2"]))
     rows = [
         [head_cell("验证项"), head_cell("结果"), head_cell("证据")],
@@ -549,7 +535,7 @@ npm run build      # TypeScript 类型检查 + 生产构建""",
         ],
         [
             cell("功能展示录屏", bold=True),
-            cell("按上方路径真实运行录制 3–6 分钟，覆盖项目展开、解锁、检查点、上传、刷新恢复与工单同步。"),
+            cell("按考题要求真实运行录制 3–6 分钟，覆盖项目展开、解锁、检查点、上传、刷新恢复与工单同步。"),
             cell("已完成", bold=True, color=MINT),
         ],
         [
